@@ -1,0 +1,21 @@
+{
+  "@context": "dtmi:dtdl:context;3",
+  "@id": "dtmi:aero:mro:SupplyPart;1",
+  "@type": "Interface",
+  "displayName": "MRO Supply Part",
+  "description": "Inventory SKU with airworthiness release tag (FAA 8130-3 / EASA Form 1), lead time, cure time, and reorder policy.",
+  "contents": [
+    { "@type": "Property", "name": "partNumber", "schema": "string" },
+    { "@type": "Property", "name": "partCondition", "schema": "string" },
+    { "@type": "Property", "name": "certificationTag", "schema": "string" },
+    { "@type": "Property", "name": "unitPriceUsd", "schema": "double" },
+    { "@type": "Property", "name": "leadTimeHours", "schema": "double" },
+    { "@type": "Property", "name": "cureTimeHours", "schema": "double" },
+    { "@type": "Property", "name": "reorderLevel", "schema": "integer" },
+    {
+      "@type": "Relationship",
+      "name": "stockedAt",
+      "target": "dtmi:aero:mro:MaintenanceBase;1"
+    }
+  ]
+}

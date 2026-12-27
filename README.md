@@ -46,6 +46,11 @@ An end-to-end **4-Layer Industrial AI & Supply Chain Optimization** prototype fo
 
 ```text
 aircraft-mro-ontology/
+├── .github/workflows/              # CI: DTDL schema validation + pipeline smoke tests
+├── ontology/                       # Microsoft Azure Open Digital Twins (DTDL v3) standard schemas
+│   ├── model/                      # Modular DTDL JSON-LD interfaces (dtmi:aero:mro:*;1)
+│   ├── samples/                    # Sample Digital Twin instance graph (HL8022)
+│   └── tools/validate_dtdl.py      # DTDL JSON-LD & reference integrity validator
 ├── data/
 │   ├── cmapss/                     # NASA C-MAPSS FD001 dataset
 │   ├── extracted/                  # FAA turbine ontology, shadow rules, benchmarks, simulation JSON
@@ -73,6 +78,9 @@ aircraft-mro-ontology/
 
 ```bash
 pip install -r requirements.txt
+
+# 0. Validate DTDL v3 ontology schemas & sample twin graph
+python ontology/tools/validate_dtdl.py
 
 # 1. Layer 0: DuckDB SQL features -> 1D-CNN training -> ONNX INT8 benchmark
 python src/telemetry/sql_feature_store.py

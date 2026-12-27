@@ -1,0 +1,14 @@
+{
+  "@context": "dtmi:dtdl:context;3",
+  "@id": "dtmi:aero:mro:RotableComponent;1",
+  "@type": "Interface",
+  "extends": "dtmi:aero:mro:EngineComponent;1",
+  "displayName": "Rotable Engine Component",
+  "description": "High-value repairable rotable component governed by Commercial METRIC stocking and LLP cycle limits.",
+  "contents": [
+    { "@type": "Property", "name": "llpRemainingCycles", "schema": "integer" },
+    { "@type": "Property", "name": "classicalSStar", "schema": "integer" },
+    { "@type": "Property", "name": "commercialSStar", "schema": "integer" },
+    { "@type": "Property", "name": "unitHoldingCostPerMonthUsd", "schema": "double" }
+  ]
+}

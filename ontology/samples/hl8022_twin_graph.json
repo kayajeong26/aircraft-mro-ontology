@@ -1,0 +1,85 @@
+{
+  "description": "Sample Digital Twin graph instance for Tail HL8022 (A320neo / LEAP-1A) during pre-emptive unscheduled HPT blade removal",
+  "twins": [
+    {
+      "$dtId": "aircraft-HL8022",
+      "$metadata": { "$model": "dtmi:aero:mro:Aircraft;1" },
+      "tailNumber": "HL8022",
+      "model": "A320neo (LEAP-1A)",
+      "ownership": "Leased_GECAS",
+      "jurisdiction": "EASA_FAA_DUAL",
+      "requiresDualRelease": true,
+      "lessorPmaApproved": false,
+      "lessorUsmApproved": true,
+      "inHouseEngineCapability": false,
+      "supportProgram": "Spot_Aftermarket_Only",
+      "aogHourlyCostUsd": 15000.0
+    },
+    {
+      "$dtId": "engine-FD001-unit31",
+      "$metadata": { "$model": "dtmi:aero:mro:TurbofanEngine;1" },
+      "engineUnitId": 31,
+      "engineModel": "CFM56 / LEAP-Class Turbofan (FD001)",
+      "removalType": "Unscheduled_Preemptive",
+      "predictedRulCycles": 8.64,
+      "anomalyTriggered": true
+    },
+    {
+      "$dtId": "component-turbine-blade",
+      "$metadata": { "$model": "dtmi:aero:mro:RotableComponent;1" },
+      "componentId": "turbine_blade",
+      "name": "Turbine Blade",
+      "details": "Stress corrosion cracking, tip curling, moment-weight code assembly",
+      "sourcePages": "418, 419, 420",
+      "classicalSStar": 6,
+      "commercialSStar": 1,
+      "unitHoldingCostPerMonthUsd": 420.0
+    },
+    {
+      "$dtId": "part-PN-HPTB-7251-USM",
+      "$metadata": { "$model": "dtmi:aero:mro:SupplyPart;1" },
+      "partNumber": "PN-HPTB-7251-USM",
+      "partCondition": "USM",
+      "certificationTag": "FAA_8130_3_AND_EASA_FORM_1_DUAL",
+      "unitPriceUsd": 18500.0,
+      "leadTimeHours": 24.0,
+      "cureTimeHours": 0.0
+    },
+    {
+      "$dtId": "base-Main-ICN",
+      "$metadata": { "$model": "dtmi:aero:mro:MaintenanceBase;1" },
+      "locationId": "Main_Base_ICN",
+      "label": "Main Base (ICN)",
+      "handlingSurchargeUsd": 0.0,
+      "customsDelayHours": 0.0,
+      "inHouseShopAvailable": true
+    }
+  ],
+  "relationships": [
+    {
+      "$sourceId": "aircraft-HL8022",
+      "$relationshipName": "hasEngine",
+      "$targetId": "engine-FD001-unit31"
+    },
+    {
+      "$sourceId": "aircraft-HL8022",
+      "$relationshipName": "stationedAt",
+      "$targetId": "base-Main-ICN"
+    },
+    {
+      "$sourceId": "engine-FD001-unit31",
+      "$relationshipName": "hasComponent",
+      "$targetId": "component-turbine-blade"
+    },
+    {
+      "$sourceId": "component-turbine-blade",
+      "$relationshipName": "alternativePart",
+      "$targetId": "part-PN-HPTB-7251-USM"
+    },
+    {
+      "$sourceId": "part-PN-HPTB-7251-USM",
+      "$relationshipName": "stockedAt",
+      "$targetId": "base-Main-ICN"
+    }
+  ]
+}

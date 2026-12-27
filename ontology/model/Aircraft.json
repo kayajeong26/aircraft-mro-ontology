@@ -1,0 +1,29 @@
+{
+  "@context": "dtmi:dtdl:context;3",
+  "@id": "dtmi:aero:mro:Aircraft;1",
+  "@type": "Interface",
+  "displayName": "Commercial Aircraft",
+  "description": "Aircraft asset carrying ownership, regulatory jurisdiction, lessor PMA/USM permissions, and AOG cost parameters.",
+  "contents": [
+    { "@type": "Property", "name": "tailNumber", "schema": "string" },
+    { "@type": "Property", "name": "model", "schema": "string" },
+    { "@type": "Property", "name": "ownership", "schema": "string" },
+    { "@type": "Property", "name": "jurisdiction", "schema": "string" },
+    { "@type": "Property", "name": "requiresDualRelease", "schema": "boolean" },
+    { "@type": "Property", "name": "lessorPmaApproved", "schema": "boolean" },
+    { "@type": "Property", "name": "lessorUsmApproved", "schema": "boolean" },
+    { "@type": "Property", "name": "inHouseEngineCapability", "schema": "boolean" },
+    { "@type": "Property", "name": "supportProgram", "schema": "string" },
+    { "@type": "Property", "name": "aogHourlyCostUsd", "schema": "double" },
+    {
+      "@type": "Relationship",
+      "name": "hasEngine",
+      "target": "dtmi:aero:mro:TurbofanEngine;1"
+    },
+    {
+      "@type": "Relationship",
+      "name": "stationedAt",
+      "target": "dtmi:aero:mro:MaintenanceBase;1"
+    }
+  ]
+}

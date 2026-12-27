@@ -1,0 +1,14 @@
+{
+  "@context": "dtmi:dtdl:context;3",
+  "@id": "dtmi:aero:mro:MaintenanceBase;1",
+  "@type": "Interface",
+  "displayName": "Maintenance Base",
+  "description": "Main Base or Remote Airport line station with customs delay, handling surcharge, and in-house shop capability.",
+  "contents": [
+    { "@type": "Property", "name": "locationId", "schema": "string" },
+    { "@type": "Property", "name": "label", "schema": "string" },
+    { "@type": "Property", "name": "handlingSurchargeUsd", "schema": "double" },
+    { "@type": "Property", "name": "customsDelayHours", "schema": "double" },
+    { "@type": "Property", "name": "inHouseShopAvailable", "schema": "boolean" }
+  ]
+}

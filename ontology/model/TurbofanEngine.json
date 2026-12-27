@@ -1,0 +1,22 @@
+{
+  "@context": "dtmi:dtdl:context;3",
+  "@id": "dtmi:aero:mro:TurbofanEngine;1",
+  "@type": "Interface",
+  "displayName": "Turbofan Engine",
+  "description": "Edge-monitored turbofan engine streaming C-MAPSS telemetry and ONNX INT8 RUL predictions.",
+  "contents": [
+    { "@type": "Property", "name": "engineUnitId", "schema": "integer" },
+    { "@type": "Property", "name": "engineModel", "schema": "string" },
+    { "@type": "Property", "name": "removalType", "schema": "string" },
+    { "@type": "Telemetry", "name": "predictedRulCycles", "schema": "double" },
+    { "@type": "Telemetry", "name": "lptOutletTempR", "schema": "double" },
+    { "@type": "Telemetry", "name": "hpcOutletPressurePsi", "schema": "double" },
+    { "@type": "Telemetry", "name": "coreSpeedRpm", "schema": "double" },
+    { "@type": "Telemetry", "name": "anomalyTriggered", "schema": "boolean" },
+    {
+      "@type": "Relationship",
+      "name": "hasComponent",
+      "target": "dtmi:aero:mro:EngineComponent;1"
+    }
+  ]
+}

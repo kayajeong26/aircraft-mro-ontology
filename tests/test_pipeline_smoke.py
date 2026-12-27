@@ -6,6 +6,7 @@ from pathlib import Path
 ROOT_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT_DIR / "src" / "telemetry"))
 sys.path.insert(0, str(ROOT_DIR / "src" / "agent"))
+sys.path.insert(0, str(ROOT_DIR / "ontology" / "tools"))
 
 from edge_quantize_onnx import OnlineInferencePipeline  # noqa: E402
 from metric_optimizer import (  # noqa: E402
@@ -14,6 +15,7 @@ from metric_optimizer import (  # noqa: E402
     solve_ontology_constraints,
 )
 from sql_feature_store import compute_sql_features, load_fd001_raw  # noqa: E402
+from validate_dtdl import validate_models, validate_sample  # noqa: E402
 
 
 class TestMROPipelineSmoke(unittest.TestCase):
@@ -51,6 +53,13 @@ class TestMROPipelineSmoke(unittest.TestCase):
         met = compute_commercial_metric_rotable(36.0, 28.0, 2.0, 5040.0)
         self.assertLess(met["commercial_s_star"], met["classical_s_star"])
         self.assertGreater(met["annual_holding_savings_usd"], 0)
+
+    def test_dtdl_ontology_schema_and_sample_graph(self):
+        interfaces = validate_models()
+        self.assertEqual(len(interfaces), 6)
+        self.assertIn("dtmi:aero:mro:RotableComponent;1", interfaces)
+        twin_count = validate_sample(interfaces)
+        self.assertEqual(twin_count, 5)
 
 
 if __name__ == "__main__":

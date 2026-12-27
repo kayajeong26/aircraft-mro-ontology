@@ -1,0 +1,23 @@
+{
+  "@context": "dtmi:dtdl:context;3",
+  "@id": "dtmi:aero:mro:EngineComponent;1",
+  "@type": "Interface",
+  "displayName": "Engine Component",
+  "description": "FAA AC 43.13 / Turbine maintenance manual component node linked to companion parts and defect modes.",
+  "contents": [
+    { "@type": "Property", "name": "componentId", "schema": "string" },
+    { "@type": "Property", "name": "name", "schema": "string" },
+    { "@type": "Property", "name": "details", "schema": "string" },
+    { "@type": "Property", "name": "sourcePages", "schema": "string" },
+    {
+      "@type": "Relationship",
+      "name": "requiresCompanionPart",
+      "target": "dtmi:aero:mro:SupplyPart;1"
+    },
+    {
+      "@type": "Relationship",
+      "name": "alternativePart",
+      "target": "dtmi:aero:mro:SupplyPart;1"
+    }
+  ]
+}
