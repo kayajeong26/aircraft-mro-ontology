@@ -1,0 +1,290 @@
+{
+  "nodes": [
+    {
+      "id": "combustion_chamber_liner",
+      "type": "Component",
+      "name": "Combustion Chamber Liner",
+      "korean_name": "연소실 라이너",
+      "details": "연소실 내부 부품으로 균열, 좌굴, 프레팅 검사 대상",
+      "source_pages": [
+        417,
+        418
+      ]
+    },
+    {
+      "id": "fuel_nozzle",
+      "type": "Component",
+      "name": "Fuel Nozzle",
+      "korean_name": "연료 노즐",
+      "details": "탄소 침전물 제거 및 스프레이 패턴 점검 필요",
+      "source_pages": [
+        418,
+        422
+      ]
+    },
+    {
+      "id": "turbine_disc",
+      "type": "Component",
+      "name": "Turbine Disc",
+      "korean_name": "터빈 디스크",
+      "details": "균열 발생 시 디스크 거절 및 터빈 로터 교체 필요",
+      "source_pages": [
+        418,
+        420
+      ]
+    },
+    {
+      "id": "turbine_blade",
+      "type": "Component",
+      "name": "Turbine Blade",
+      "korean_name": "터빈 블레이드",
+      "details": "응력 부식 균열, 팁 컬링, 모멘트 웨이트에 따른 코드별 조립 관리",
+      "source_pages": [
+        418,
+        419,
+        420
+      ]
+    },
+    {
+      "id": "fir_tree_serrations",
+      "type": "Component",
+      "name": "Fir-Tree Serrations",
+      "korean_name": "전나무 형태 세라레이션",
+      "details": "블레이드 루트부로 균열 발생 시 즉시 거절 대상",
+      "source_pages": [
+        419
+      ]
+    },
+    {
+      "id": "turbine_nozzle_inlet_guide_vane",
+      "type": "Component",
+      "name": "Turbine Nozzle Inlet Guide Vane",
+      "korean_name": "터빈 노즐 입구 안내 깃",
+      "details": "균열, 변형, FOD 여부 검사",
+      "source_pages": [
+        415,
+        420
+      ]
+    },
+    {
+      "id": "exhaust_section",
+      "type": "System",
+      "name": "Exhaust Section",
+      "korean_name": "배기 구역",
+      "details": "열 균열, 뒤틀림, 좌굴, 핫스팟 검사 필요",
+      "source_pages": [
+        422
+      ]
+    },
+    {
+      "id": "shroud",
+      "type": "Component",
+      "name": "Outer Shroud",
+      "korean_name": "아우터 슈라우드",
+      "details": "에어 씰 마모 및 잔여 방사 방향 두께 측정",
+      "source_pages": [
+        419
+      ]
+    },
+    {
+      "id": "stress_rupture_cracks",
+      "type": "FailureMode",
+      "name": "Stress Rupture Cracks",
+      "korean_name": "응력 파괴 균열",
+      "details": "미세한 헤어라인 형태의 균열로 리딩/트레일링엣지에 직각으로 발생",
+      "source_pages": [
+        418
+      ]
+    },
+    {
+      "id": "fretting",
+      "type": "FailureMode",
+      "name": "Fretting",
+      "korean_name": "프레팅",
+      "details": "장기간 작동 후 연소실 라이너 위치 패드 외부 표면에 발생",
+      "source_pages": [
+        418
+      ]
+    },
+    {
+      "id": "buckling",
+      "type": "FailureMode",
+      "name": "Buckling",
+      "korean_name": "좌굴",
+      "details": "과열로 인한 국부적 변형",
+      "source_pages": [
+        418,
+        422
+      ]
+    },
+    {
+      "id": "tip_curling",
+      "type": "FailureMode",
+      "name": "Tip Curling",
+      "korean_name": "팁 컬링",
+      "details": "블레이드 팁 부근의 말림 현상 (특정 조건 하에서 허용됨)",
+      "source_pages": [
+        419
+      ]
+    },
+    {
+      "id": "hot_section_inspection",
+      "type": "MaintenanceTask",
+      "name": "Hot Section Inspection",
+      "korean_name": "핫 섹션 점검",
+      "details": "정기적인 간격으로 연소실 및 터빈 구역 분해 및 검사 수행",
+      "source_pages": [
+        415,
+        417
+      ]
+    },
+    {
+      "id": "fluorescent_penetrant_inspection",
+      "type": "MaintenanceTask",
+      "name": "Fluorescent Penetrant Inspection",
+      "korean_name": "형광 침투 탐상 검사",
+      "details": "연소실 및 커버의 균열 검출용",
+      "source_pages": [
+        417
+      ]
+    },
+    {
+      "id": "blending_repair",
+      "type": "MaintenanceTask",
+      "name": "Blending Repair",
+      "korean_name": "블렌딩 수리",
+      "details": "스톤 및 폴리싱을 통한 날카로운 엣지 및 경미한 닉/피트 수리",
+      "source_pages": [
+        415,
+        418,
+        419,
+        420
+      ]
+    },
+    {
+      "id": "moment_weight_balancing",
+      "type": "MaintenanceTask",
+      "name": "Moment-Weight Balancing",
+      "korean_name": "모멘트 웨이트 균형 조절",
+      "details": "코드별 모멘트 중량에 따른 터빈 블레이드 대칭 배치 조립",
+      "source_pages": [
+        420
+      ]
+    },
+    {
+      "id": "borescope_and_magnifier",
+      "type": "Tooling",
+      "name": "Magnifier and Light",
+      "korean_name": "확대경 및 조명 장치",
+      "details": "터빈 블레이드 및 가이드 베인 미세 균열 검사용",
+      "source_pages": [
+        415,
+        418
+      ]
+    },
+    {
+      "id": "micrometer",
+      "type": "Tooling",
+      "name": "Micrometer",
+      "korean_name": "마이크로미터",
+      "details": "슈라우드 마모 홈 깊이 등 정밀 두께 측정용",
+      "source_pages": [
+        419
+      ]
+    },
+    {
+      "id": "layout_dye_and_marker",
+      "type": "Tooling",
+      "name": "Layout Dye and Felt Tip Marker",
+      "korean_name": "레이아웃 다이 및 펠트 팁 마커",
+      "details": "가스 경로에 직접 노출되는 부품(블레이드, 디스크, 라이너) 임시 마킹용",
+      "source_pages": [
+        417
+      ]
+    },
+    {
+      "id": "rejection_criteria_nicks",
+      "type": "InspectionCriteria",
+      "name": "Nick Depth Criteria",
+      "korean_name": "닉 깊이 허용 기준",
+      "details": "0.008인치 초과 닉은 거절 (단, 0.006~0.012인치 사이로 리딩/트레일링 엣지에서 먼 경우 예외)",
+      "source_pages": [
+        419
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "hot_section_inspection",
+      "relation": "REQUIRES_TASK",
+      "target": "combustion_chamber_liner",
+      "evidence": "Inspect the combustion chambers for localized overheating, cracks, or excessive wear (p. 415)"
+    },
+    {
+      "source": "hot_section_inspection",
+      "relation": "REQUIRES_TASK",
+      "target": "turbine_blade",
+      "evidence": "Inspect the first stage turbine blades and nozzle guide vanes for cracks (p. 415)"
+    },
+    {
+      "source": "combustion_chamber_liner",
+      "relation": "EXHIBITS_FAILURE",
+      "target": "fretting",
+      "evidence": "external surfaces of the combustion chamber liner location pads often show signs of fretting (p. 418)"
+    },
+    {
+      "source": "combustion_chamber_liner",
+      "relation": "EXHIBITS_FAILURE",
+      "target": "buckling",
+      "evidence": "Buckling of the combustion chamber liner can be corrected (p. 418)"
+    },
+    {
+      "source": "turbine_blade",
+      "relation": "EXHIBITS_FAILURE",
+      "target": "stress_rupture_cracks",
+      "evidence": "inspect the turbine blades for stress rupture cracks (p. 418)"
+    },
+    {
+      "source": "turbine_blade",
+      "relation": "EXHIBITS_FAILURE",
+      "target": "tip_curling",
+      "evidence": "Tip curling permissible in these areas (p. 419)"
+    },
+    {
+      "source": "turbine_blade",
+      "relation": "REQUIRES_TASK",
+      "target": "blending_repair",
+      "evidence": "Nicks on the leading edge must be completely blended out (p. 419)"
+    },
+    {
+      "source": "turbine_blade",
+      "relation": "REQUIRES_TASK",
+      "target": "moment_weight_balancing",
+      "evidence": "Turbine blades are generally replaceable, subject to moment-weight limitations (p. 419)"
+    },
+    {
+      "source": "combustion_chamber_liner",
+      "relation": "REQUIRES_TOOL",
+      "target": "layout_dye_and_marker",
+      "evidence": "Layout dye (lightly applied), a felt tip marker, or chalk may be used to mark parts... such as combustion chamber liners (p. 417)"
+    },
+    {
+      "source": "shroud",
+      "relation": "REQUIRES_TOOL",
+      "target": "micrometer",
+      "evidence": "Use a micrometer or another suitable and accurate measuring device (p. 419)"
+    },
+    {
+      "source": "fir_tree_serrations",
+      "relation": "EXHIBITS_FAILURE",
+      "target": "stress_rupture_cracks",
+      "evidence": "Reject for any indication of cracks at edges of fir-tree serrations (p. 419)"
+    },
+    {
+      "source": "fluorescent_penetrant_inspection",
+      "relation": "HAS_CRITERIA",
+      "target": "combustion_chamber_liner",
+      "evidence": "Inspect the combustion chambers... by using visible dye or fluorescent penetrant inspection method (p. 417)"
+    }
+  ]
+}

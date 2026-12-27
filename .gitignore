@@ -1,0 +1,29 @@
+# Environment & Secrets
+.env
+*.env
+*.key
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Large raw PDFs & reference papers
+data/raw_pdfs/
+references/
+
+# Personal career / hackathon / internal log files
+2027_Manufacturing_AI_Hackathons_and_Summits.pdf
+Aerospace_Chicago_Opportunities_Guide.pdf
+CoffeeChat_Synthesis_and_Roadmap.pdf
+MS-ADS Capstone*
+MRO_DESIGN_CHAT_LOG.txt
+MRO_Project_Comprehensive_Proposal[submitted].pdf
+src/docs/generate_coffeechat_pdf.py
+src/docs/generate_opportunities_pdf.py
+src/docs/generate_2027_events_pdf.py
+data/field_feedback/
+data/tacit_raw/
+data/extracted/*.html
+data/extracted/*.png

@@ -1,0 +1,23 @@
+[
+  {
+    "runtime": "PyTorch FP32",
+    "model_size_mb": 0.8371,
+    "avg_latency_ms": 4.0772,
+    "test_rmse": 14.207,
+    "test_nasa_score": 366.61
+  },
+  {
+    "runtime": "ONNX FP32",
+    "model_size_mb": 0.8294,
+    "avg_latency_ms": 0.7848,
+    "test_rmse": 14.207,
+    "test_nasa_score": 366.61
+  },
+  {
+    "runtime": "ONNX INT8 (Dynamic Quant)",
+    "model_size_mb": 0.2167,
+    "avg_latency_ms": 1.3534,
+    "test_rmse": 14.262,
+    "test_nasa_score": 365.27
+  }
+]

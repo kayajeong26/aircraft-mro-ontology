@@ -1,0 +1,10 @@
+{
+  "dataset": "NASA C-MAPSS FD001",
+  "train_windows": 14241,
+  "val_windows": 3490,
+  "test_units": 100,
+  "n_sql_features": 60,
+  "val_rmse": 12.659,
+  "test_rmse_capped125": 14.207,
+  "test_nasa_score": 366.61
+}

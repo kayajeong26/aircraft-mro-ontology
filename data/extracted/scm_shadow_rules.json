@@ -1,0 +1,47 @@
+{
+  "shadow_rules": [
+    {
+      "id": "rule_sealant_cure_time_bottleneck",
+      "category": "Consumables_CureTime",
+      "title": "특수 항공용 씰런트 경화 시간 및 유통기한 병목",
+      "field_reality": "PPG/PRC-DeSoto 등 특수 씰런트와 구리스는 엄격한 보관 조건 및 유통기한 관리가 필수적이며, 특히 8~12시간 이상의 최소 경화 시간(Cure Time) 요구 조건이 정비 완료(RTS) 마감 시한과 극심한 일정 마찰을 유발함.",
+      "ontology_modeling_spec": "Consumable Layer에 shelf_life_expiry_date, storage_temp_range 속성을 추가하고, Task Node에 min_cure_time_hours 제약 조건을 부여하여 에이전트가 RTS 스케줄링 시 경화 대기 시간을 자동 반영하도록 모델링.",
+      "sources": [
+        "reddit_mro_search_index"
+      ]
+    },
+    {
+      "id": "rule_broker_paperwork_friction",
+      "category": "Broker_Risk",
+      "title": "브로커 재고 소싱 및 8130-3 서류 검증 마찰",
+      "field_reality": "PartsBase나 ILS를 통한 브로커 소싱 시 실물 재고 보유 여부와 배송 불확실성이 크며, 입고 검사 시 단순 CoC(Conformity)와 FAA Form 8130-3(또는 EASA Form 1) 이중 릴리즈 서류 미비로 인해 정비 현장에서 부품이 거부되는 일이 빈번함.",
+      "sources": [
+        "reddit_mro_search_index",
+        "industry_caplogistics_8130"
+      ],
+      "ontology_modeling_spec": "Supplier Node에 broker_flag 및 historical_fulfillment_reliability 속성을 추가하고, Layer 3 에이전트의 입고 검증 로직에 8130-3/Form 1 유무 검사 단계를 강제화하여 미비 시 자동 반려 규칙 적용."
+    },
+    {
+      "id": "rule_engine_hot_section_aog",
+      "category": "Cost_AOG",
+      "title": "엔진 HPT 블레이드 수급 지연 및 AOG 확정 규칙",
+      "field_reality": "고압터빈(HPT) 블레이드 및 핫섹션 부품의 수개월~1년 이상 장기 백오더로 인해 상용/기업용 엔진이 분해된 상태로 방치되며, 이는 고비용 AOG 상황을 초래함. 특히 주요 엔진 구조물 결함은 MEL 이면이 불가능하여 즉시 운항 정지로 이어짐.",
+      "sources": [
+        "reddit_mro_search_index",
+        "industry_caplogistics_8130"
+      ],
+      "ontology_modeling_spec": "Part Node에 is_hot_section_critical(Boolean) 및 lead_time_days 속성을 정의하고, 결함 발생 시 MEL_deferrable=False 조건과 결합하여 즉시 AOG 상태 전환 및 대안 스케줄링(USM/DER)을 트리거하는 에이전트 규칙 구현."
+    },
+    {
+      "id": "rule_pma_usm_acceptance_policy",
+      "category": "Alternate_PMA_USM",
+      "title": "PMA 및 USM 대체품 적용 시 리스사/운항사 승인 정책",
+      "field_reality": "OEM 부품 품귀 현상으로 인해 PMA 부품 및 USM(Used Serviceable Material) 대체 수요가 급증하고 있으나, 실제 장착 가능 여부는 개별 운항사 정책 및 리스사 계약 조건, 기종별 승인 여부에 따라 크게 좌우됨.",
+      "sources": [
+        "industry_apas1_pma_8130",
+        "reddit_mro_search_index"
+      ],
+      "ontology_modeling_spec": "Part_Alternative Edge에 approval_status(Operator_Approved, Lessor_Approved, FAA_PMA) 속성을 추가하고, 에이전트가 부품 조달 추천 시 운항사/리스사 컴플라이언스 프로필을 대조하여 필터링하도록 규칙화."
+    }
+  ]
+}
